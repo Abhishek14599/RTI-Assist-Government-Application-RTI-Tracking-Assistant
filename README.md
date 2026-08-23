@@ -1,0 +1,2 @@
+# RTI-Assist-Government-Application-RTI-Tracking-Assistant
+RTI Assist is an India-focused platform that helps citizens file, track, understand, and follow up on RTI applications and government-service requests. It simplifies complex government processes by providing application status tracking, deadline reminders, department identification, document guidance, and actionable next steps in one place.
