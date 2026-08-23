@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTI Online :: Submit Request Form &mdash; with assist layer</title>
+<style>
+/* =================================================================
+   Rebuilt against the real /request/request.php markup.
+   Field names, order, section headings, notes, maxlengths and the
+   two-step Ministry -> Public Authority cascade match the live form.
+   Every element of the assist layer is additive: toggle it off and
+   the form, its field names and its POST body are unchanged.
+   ================================================================= */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Verdana,Arial,Helvetica,sans-serif;font-size:12px;color:#333;background:#dbe5f0}
+a{color:#1a4f8b;text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid #f0a500;outline-offset:1px}
+
+/* prototype chrome — deliberately not gov styling */
+.proto{background:#111418;color:#c9ced6;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:7px 14px;text-align:center;line-height:1.7}
+.proto b{color:#ffcf5c;font-weight:500}
+.switchbar{position:sticky;top:0;z-index:70;background:#1b1f26;border-bottom:1px solid #000;padding:10px 16px;display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+.switchbar .lbl{color:#8b939c;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.sw{display:flex;background:#0d1015;border:1px solid #333a44;border-radius:999px;padding:3px}
+.sw button{background:transparent;border:0;color:#8b939c;font:600 12.5px/1 inherit;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.sw button.on{background:#e8eef5;color:#111}
+.switchbar .note{color:#6e7681;font-size:11.5px;margin-left:auto}
+
+/* ---------- NIC page shell ---------- */
+#wrapper{max-width:990px;margin:0 auto;background:#fff;border:1px solid #b0c4d8;border-top:0}
+#topctl{background:#f4f7fb;border-bottom:1px solid #dbe6f1;padding:4px 12px;text-align:right;font-size:11px}
+#topctl a{margin-left:8px}
+#topctl .sq{display:inline-block;width:15px;height:15px;border:1px solid #99a;vertical-align:-3px;margin-left:6px}
+#header{background-image:linear-gradient(#1d5698,#16407a 55%,#10305c);color:#fff;padding:11px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#emblem svg{width:31px;height:43px;opacity:.94}
+#logo h1{font-size:23px;margin:0;font-family:Georgia,"Times New Roman",serif;letter-spacing:.5px;font-weight:bold}
+#slogan{font-size:10.5px;opacity:.88;margin-top:2px;line-height:1.5}
+#header .rt{margin-left:auto;text-align:right;font-size:11px}
+#header .rt a{color:#ffd97a;font-weight:bold}
+#header .rt select{font-size:11px;font-family:inherit;padding:1px;margin-left:5px}
+#menu{background:#e7effa;border-bottom:1px solid #b0c4d8}
+#menu ul{list-style:none;margin:0;padding:0 5px;display:flex;flex-wrap:wrap}
+#menu li a{display:block;padding:7px 9px;font-size:11px;color:#12447e;border-right:1px solid #cddcec}
+#menu li a.on{background:#fff;font-weight:bold;color:#0b3a70}
+.blink{color:#c00;font-size:9px;font-weight:bold}
+
+#slider-From{background:#f7fafd;border-bottom:1px solid #dbe6f1;padding:9px 16px}
+#slider-From h4{margin:0;font-size:14px;color:#12447e}
+#slider-From p{margin:3px 0 0;font-size:11px;color:#555}
+#page{padding:12px 16px 18px}
+
+/* ---------- form tables ---------- */
+table.heading{width:100%;border-collapse:collapse;margin-top:12px}
+table.heading th{background-image:linear-gradient(#4a7fb8,#2f5f93);color:#fff;text-align:left;padding:6px 10px;font-size:12.5px}
+table.Searchheading{width:100%;border-collapse:collapse;background:#eef5fb;border:1px solid #b9cde4}
+table.Searchheading th{width:38%;text-align:left;padding:9px 10px;font-size:12px;color:#12447e;vertical-align:middle}
+table.Searchheading td{padding:9px 10px;vertical-align:middle}
+.greenrow{color:#1f5c39;font-size:11.5px;display:block;margin-bottom:4px}
+
+table.tbl{width:100%;border-collapse:collapse;border:1px solid #999}
+table.tbl th{width:38%;text-align:left;padding:6px 9px;font-size:11.5px;font-weight:normal;color:#222;background:#eef3f9;border-right:1px solid #999;border-bottom:1px solid #d7dfe8;vertical-align:top}
+table.tbl td{padding:6px 9px;font-size:11.5px;border-bottom:1px solid #d7dfe8;vertical-align:top}
+table.tbl th cite,table.tbl th address{display:block;font-style:normal;color:#666;font-size:10.5px;margin-top:2px;line-height:1.5}
+table.tbl tr.notebar th{background:#fff;border-right:1px solid #999;color:#c00;font-size:10.5px;line-height:1.6}
+samp.rq{color:#F00;font-weight:bold;margin-right:3px}
+
+input[type=text],input[type=email],select,textarea{font-family:Verdana,Arial,sans-serif;font-size:11.5px;padding:3px;border:1px solid #9db6cd;background:#fff;color:#222;max-width:100%}
+input[readonly]{background:#eef1f5;color:#555}
+.selectXLLong{width:340px}
+.select{width:150px}
+.selectLong{width:200px}
+.LargeSerchBox{width:340px}
+.address{width:300px}
+.smallinput{width:44px}
+.numeric{width:150px}
+textarea{width:96%;height:96px;line-height:1.5;resize:vertical}
+fieldset#gender{border:1px solid #c9d6e2;padding:4px 8px;margin:0;display:inline-block}
+fieldset#gender legend{font-size:10px;color:#777;padding:0 4px}
+.radio{vertical-align:-2px;margin-right:3px}
+label.rr{margin-right:12px;white-space:nowrap;font-size:11.5px}
+.captcha{border:1px solid #9db6cd;background:#eef1f5;width:126px;height:36px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.captcha span{font-family:"Courier New",monospace;font-size:20px;font-weight:bold;color:#33415a;letter-spacing:3px;transform:skewX(-11deg) rotate(-2deg)}
+.captchaSInput{width:110px;margin-left:7px;vertical-align:middle}
+.spk{display:inline-block;width:19px;height:19px;border:1px solid #9db6cd;background:#eef1f5;text-align:center;line-height:17px;font-size:11px;vertical-align:middle;margin-left:6px}
+.btnPaySubmit,.btnSubmit{font-family:Verdana,Arial,sans-serif;font-size:11.5px;font-weight:bold;color:#123;background-image:linear-gradient(#fdfefe,#dae4ee);border:1px solid #92aac2;padding:5px 20px;margin-right:6px;cursor:pointer}
+.btnPaySubmit:hover,.btnSubmit:hover{background-image:linear-gradient(#fff,#cfdcea)}
+.sm{font-size:10.5px;padding:3px 10px;font-weight:normal}
+
+#page-bottom{background:#e7effa;border-top:1px solid #b0c4d8;padding:9px 16px;text-align:center;font-size:11px;color:#4a4a4a;line-height:1.8}
+
+/* ---------- LAYER ---------- */
+.L{display:none}
+body.layer .L{display:block}
+.Li{display:none}
+body.layer .Li{display:inline-block}
+body.layer .noL{display:none}
+body.layer tr.noL{display:none}
+
+.assist{border:1px solid #a9c4dd;border-left:3px solid #2f6f9f;background:#f3f8fd;padding:8px 10px;margin-top:6px;font-size:11.5px;line-height:1.6}
+.assist .ah{font-weight:bold;color:#1b4f7a;margin-bottom:4px}
+.assist.ok{border-left-color:#2e7d4f;background:#f0f8f3;border-color:#a9cfb8}
+.assist.ok .ah{color:#1f5c39}
+.assist.warn{border-left-color:#b06d00;background:#fdf6e9;border-color:#e0c894}
+.assist.warn .ah{color:#8a5500}
+.assist.stop{border-left-color:#a11;background:#fdf2f2;border-color:#e0b0b0}
+.assist.stop .ah{color:#a11}
+.assist ul.steps{margin:5px 0 0;padding:0;list-style:none;font-family:"Courier New",monospace;font-size:11px;color:#555}
+.assist ul.steps li{padding:2px 0 2px 15px;position:relative}
+.assist ul.steps li::before{content:"\2713";position:absolute;left:0;color:#2e7d4f;font-weight:bold}
+.assist ul.steps b{color:#111}
+.helperlink{font-size:10.5px;margin-left:8px;padding:2px 8px;border:1px solid #9db6cd;background:#eef4fa;color:#1a4f8b;cursor:pointer;display:inline-block}
+.helperlink:hover{background:#dfeaf5}
+.bad{text-decoration:line-through;color:#8a7a5a}
+.good{display:block;margin-top:4px;padding-left:9px;border-left:2px solid #2e7d4f;color:#1a1a1a}
+details.opt{border:1px solid #cddcec;background:#f7fafd;margin:0}
+details.opt summary{padding:6px 9px;cursor:pointer;font-size:11.5px;color:#1a4f8b;list-style:none}
+details.opt summary::-webkit-details-marker{display:none}
+details.opt summary::before{content:"\25B8 ";color:#7a97b5}
+details.opt[open] summary::before{content:"\25BE "}
+details.opt .inner{padding:0 8px 8px}
+.savebar{margin:8px 0 0;padding:5px 9px;font-size:11px;background:#eaf5ee;border:1px solid #a9cfb8;color:#1f5c39;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px}
+
+/* ---------- status / clock ---------- */
+.pane{display:none}
+.pane.on{display:block}
+.clockbody{border:1px solid #999;border-top:0;padding:11px}
+.regline{font-family:"Courier New",monospace;font-size:16px;font-weight:bold;color:#123;letter-spacing:1px}
+.reglegend{font-size:10.5px;color:#777;line-height:1.7;margin:3px 0 12px}
+.reglegend b{color:#333}
+ul.tl{list-style:none;margin:0;padding:0;position:relative}
+ul.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:12px;width:2px;background:#d5dfe9}
+ul.tl li{position:relative;padding:0 0 14px 24px}
+ul.tl .dot{position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #c3d2e0}
+ul.tl .lb{font-size:10.5px;color:#8a97a5;text-transform:uppercase;letter-spacing:.05em}
+ul.tl .tx{font-size:11.5px;line-height:1.45}
+ul.tl .dt{font-family:"Courier New",monospace;font-size:11px;color:#666}
+ul.tl li.done .dot{background:#2e7d4f;border-color:#2e7d4f}
+ul.tl li.done .lb{color:#2e7d4f}
+ul.tl li.live .dot{background:#b06d00;border-color:#b06d00;box-shadow:0 0 0 3px #fbeecd}
+ul.tl li.live .lb{color:#8a5500}
+ul.tl li.live .tx{font-weight:bold}
+ul.tl li.armed .dot{background:#a11;border-color:#a11;box-shadow:0 0 0 3px #f8dede}
+ul.tl li.armed .lb{color:#a11}
+ul.tl li.armed .tx{font-weight:bold}
+ul.tl li.off{opacity:.42}
+.travel{margin-top:12px;padding:9px 10px;background:#f4f7fb;border:1px solid #d6e2ee}
+.travel .th{font-size:10.5px;color:#777;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.travel input[type=range]{width:100%;accent-color:#2f5f93}
+.travel .mk{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:10px;color:#8a97a5;margin-top:3px}
+
+/* ---------- change log ---------- */
+.changelog{max-width:990px;margin:20px auto 60px;background:#111418;color:#c9ced6;padding:26px 24px;font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;font-size:13.5px;line-height:1.65}
+.changelog h2{color:#fff;font-size:17px;margin:0 0 3px}
+.changelog .sub{color:#8b939c;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 20px}
+.changelog table{width:100%;border-collapse:collapse;font-size:13px}
+.changelog th{text-align:left;color:#8b939c;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:0 10px 8px 0;border-bottom:1px solid #2a2f37}
+.changelog td{padding:11px 10px 11px 0;border-bottom:1px solid #1c2027;vertical-align:top;color:#aeb5be}
+.changelog td b{color:#fff}
+.changelog code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#ffcf5c;background:#1c2027;padding:1px 5px;border-radius:2px}
+.changelog .kicker{background:#1c2027;border-left:3px solid #ffcf5c;padding:14px 16px;margin-top:22px;color:#dfe3e8}
+.changelog .fid{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#7fb8e8}
+
+@media (max-width:680px){
+  table.tbl th,table.tbl td{display:block;width:auto;border-right:0}
+  table.tbl th{background:#f5f8fb;border-bottom:0;font-weight:bold}
+  .selectXLLong,.LargeSerchBox,.address,.numeric,.select,.selectLong{width:100%}
+  .switchbar .note{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body class="layer">
+
+<div class="proto">
+  Independent hackathon prototype &mdash; <b>not a government website</b>. Rebuilt from the live /request/request.php markup. All records are synthetic. Nothing is submitted.
+</div>
+
+<div class="switchbar">
+  <span class="lbl">Form</span>
+  <div class="sw">
+    <button id="bOff" onclick="setLayer(false)">Live portal, as it is</button>
+    <button id="bOn" class="on" onclick="setLayer(true)">With assist layer</button>
+  </div>
+  <span class="note">Same field names. Same cascade. Same POST body. Nothing removed.</span>
+</div>
+
+<div id="wrapper">
+
+  <div id="topctl">
+    <a onclick="fs(1)">A+</a> <a onclick="fs(0)">A</a> <a onclick="fs(-1)">A-</a>
+    <span class="sq" style="background:#000" onclick="document.body.classList.toggle('dark')"></span><span class="sq" style="background:#fff"></span>
+  </div>
+
+  <div id="header">
+    <div id="emblem"><svg viewBox="0 0 34 46" aria-hidden="true"><g fill="#fff" opacity=".9">
+      <circle cx="17" cy="13" r="6.2" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="17" cy="13" r="1.6"/>
+      <g stroke="#fff" stroke-width=".8"><path d="M17 6.8v12.4M10.8 13h12.4M12.6 8.6l8.8 8.8M21.4 8.6l-8.8 8.8"/></g>
+      <rect x="4" y="21" width="26" height="2.2" rx="1"/><path d="M8 23.6h18l-2 7H10z" opacity=".85"/>
+      <rect x="6" y="31" width="22" height="1.6" rx=".8"/></g></svg></div>
+    <div id="logo"><h1>RTI Online</h1>
+      <div id="slogan">Version 2.0<br>An Initiative of Department of Personnel &amp; Training, Government of India</div></div>
+    <div class="rt">
+      Select Language:<select><option>English</option><option>Hindi</option></select><br>
+      <a href="#">Public Authorities Available</a>
+    </div>
+  </div>
+
+  <div id="menu"><ul>
+    <li><a href="#">Home</a></li>
+    <li><a id="tSubmit" class="on" onclick="tab('submit')">Submit Request</a></li>
+    <li><a href="#">Submit First Appeal</a></li>
+    <li><a id="tStatus" onclick="tab('status')">View Status</a></li>
+    <li><a href="#">View History</a></li>
+    <li><a href="#">Login</a></li>
+    <li><a href="#">User Manual</a></li>
+    <li><a href="#">Contact Us</a></li>
+    <li><a href="#">FAQ</a></li>
+    <li><a href="#">Payment Reconciliation<span class="blink">new</span></a></li>
+  </ul></div>
+
+  <!-- ================= SUBMIT PANE ================= -->
+  <div class="pane on" id="pSubmit">
+
+    <div id="slider-From">
+      <h4>Online RTI Request Form</h4>
+      <p>Note:Fields marked with <samp class="rq">*</samp> are Mandatory.</p>
+    </div>
+
+    <div id="page">
+    <form onsubmit="return false" autocomplete="off">
+
+      <div class="L savebar">
+        <span>&#10003; Draft saved &mdash; last saved <b id="saved">just now</b>. You can close this page and come back to it.</span>
+        <span>Session extends while you type.</span>
+      </div>
+
+      <!-- ---------- PUBLIC AUTHORITY DETAILS ---------- -->
+      <table class="Searchheading" style="margin-top:10px">
+        <tr>
+          <th>Public Authority Details :-</th>
+          <td>
+            <strong class="greenrow">Search Public Authority</strong>
+            <input type="text" name="SerchMinistry" id="inputString" class="LargeSerchBox" placeholder="Type name or part of name of public authority">
+            <span class="Li"><span class="helperlink" onclick="tog('routerBox')">Don't know the name? Describe your problem &rarr;</span></span>
+
+            <div class="L" id="routerBox" style="display:none">
+              <div class="assist">
+                <div class="ah">Describe the problem in your own words</div>
+                <textarea id="story" style="height:62px;width:98%">My PF withdrawal claim was rejected in July. The SMS only said rejected and the reason column is blank. Nobody can tell me which officer looked at it. Claim ID MHBAN2506004417.</textarea>
+                <div style="margin-top:6px">
+                  <input type="button" class="btnSubmit sm" value="Find the right authority" onclick="runRouter()">
+                  <span style="font-size:10.5px;color:#666;margin-left:6px">Runs in your browser. Nothing is sent until you press Submit.</span>
+                </div>
+              </div>
+              <div id="routerOut"></div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <table class="tbl" style="margin-top:8px">
+        <tr>
+          <th><samp class="rq">*</samp> Select Ministry/Department/Apex body</th>
+          <td>
+            <select name="MinistryId" id="MinistryId" class="selectXLLong" onchange="cascade()">
+              <option value="">--Select--</option>
+              <option value="0">All Ministries</option>
+              <option value="8">Cabinet Secretariat</option>
+              <option value="110">Comptroller and Auditor General of India</option>
+              <option value="76">Department of Administrative Reforms &amp; PG</option>
+              <option value="12">Department of Agriculture, Cooperation &amp; Farmers Welfare</option>
+              <option value="42">Department of Economic Affairs</option>
+              <option value="43">Department of Expenditure</option>
+              <option value="1738">Department of Financial Services</option>
+              <option value="47">Department of Health &amp; Family Welfare</option>
+              <option value="61">Department of Higher Education</option>
+              <option value="68">Department of Justice</option>
+              <option value="77">Department of Pensions &amp; Pensioners Welfare</option>
+              <option value="75">Department of Personnel &amp; Training</option>
+              <option value="28">Department of Posts</option>
+              <option value="44">Department of Revenue</option>
+              <option value="60">Department of School Education and Literacy</option>
+              <option value="27">Department of Telecommunications</option>
+              <option value="3179">Food Safety &amp; Standards Authority of India(FSSAI)</option>
+              <option value="3768">LOKPAL</option>
+              <option value="2835">Lok Sabha Secretariat</option>
+              <option value="48">Ministry of AYUSH</option>
+              <option value="18">Ministry of Civil Aviation</option>
+              <option value="19">Ministry of Coal</option>
+              <option value="69">Ministry of Corporate Affairs</option>
+              <option value="59">Ministry of Education</option>
+              <option value="29">Ministry of Electronics &amp; Information Technology</option>
+              <option value="40">Ministry of External Affairs</option>
+              <option value="53">Ministry of Home Affairs</option>
+              <option value="103">Ministry of Housing &amp; Urban Affairs</option>
+              <option value="64">Ministry of Labour &amp; Employment</option>
+              <option value="2125">Ministry of Micro, Small and Medium Enterprises</option>
+              <option value="78">Ministry of Petroleum &amp; Natural Gas</option>
+              <option value="80">Ministry of Power</option>
+              <option value="81">Ministry of Railways</option>
+              <option value="79">National Institution for Transforming India (NITI Aayog)</option>
+              <option value="109">President Secretariat</option>
+              <option value="72">Prime Minister's Office</option>
+              <option value="2862">Rajya Sabha Secretariat</option>
+              <option value="111">UT of Andaman &amp; Nicobar</option>
+              <option value="3801">UT Of Puducherry</option>
+            </select>
+          </td>
+        </tr>
+        <tr><th>&nbsp;</th><td>&nbsp;</td></tr>
+        <tr>
+          <th><samp class="rq">*</samp> Select Public Authority
+            <address>(Your Request will be filed with this selected Public Authority)</address></th>
+          <td>
+            <select name="DepartmentId" id="DepartmentId" class="selectXLLong">
+              <option value="">--Select--</option>
+            </select>
+            <span class="noL" style="font-size:10.5px;color:#888;display:block;margin-top:3px">Populates after a Ministry is selected.</span>
+            <div class="L" id="paNote"></div>
+          </td>
+        </tr>
+        <tr><th>&nbsp;</th><td>&nbsp;</td></tr>
+      </table>
+
+      <!-- ---------- PERSONAL DETAILS ---------- -->
+      <table class="heading"><tr><th colspan="2">Personal Details of RTI Applicant:-:-</th></tr></table>
+
+      <table class="tbl">
+        <tr><th><samp class="rq">*</samp> Email-ID</th>
+          <td><input type="text" name="Email" id="Email" maxlength="70" value="sunita.kamble@example.in" readonly oninput="mirror()">
+            <span class="Li" style="font-size:10.5px;color:#666;margin-left:6px">verified by OTP on the previous screen</span></td></tr>
+
+        <tr><th>Mobile Number<cite>(For receiving SMS alerts)</cite></th>
+          <td><input type="text" class="smallinput" value="+91" readonly>
+            <input type="text" name="cell" id="cell" class="numeric" maxlength="19" value="98XXXXXX21" readonly>
+            <span class="Li" style="font-size:10.5px;color:#666;display:block;margin-top:3px">Three messages only: filed, day-25 reminder, day-31 appeal ready.</span></td></tr>
+
+        <tr><th><samp class="rq">*</samp> Confirm Email-ID</th>
+          <td>
+            <span class="noL"><input type="text" name="ConfirmEmail" id="ConfirmEmail" maxlength="70" value=""></span>
+            <span class="Li"><input type="text" id="ConfirmEmail2" maxlength="70" value="sunita.kamble@example.in" readonly>
+              <span style="font-size:10.5px;color:#1f5c39;display:block;margin-top:3px">&#10003; Mirrored from the verified address above and shown back for checking.</span></span>
+          </td></tr>
+
+        <tr><th><samp class="rq">*</samp>Name</th>
+          <td><input type="text" name="Name" id="Name" maxlength="50" value="Sunita Kamble"></td></tr>
+
+        <tr><th><samp class="rq">*</samp>Gender</th>
+          <td><fieldset id="gender"><legend>Gender</legend>
+            <label class="rr"><input type="radio" name="gender" class="radio" value="M"> Male</label>
+            <label class="rr"><input type="radio" name="gender" class="radio" value="F" checked> Female</label>
+            <label class="rr"><input type="radio" name="gender" class="radio" value="T"> Third Gender</label>
+          </fieldset></td></tr>
+
+        <tr><th><samp class="rq">*</samp> Address</th>
+          <td><input type="text" name="address1" class="address" maxlength="50" value="Flat 4, Shanti Nagar"></td></tr>
+        <tr><th>&nbsp;</th><td><input type="text" name="address2" class="address" maxlength="50" value="Bhandup West"></td></tr>
+        <tr><th>&nbsp;</th><td><input type="text" name="address3" class="address" maxlength="50" value="Mumbai"></td></tr>
+
+        <!-- optional block: shown as-is when layer off -->
+        <tr class="noL"><th>Pin code</th><td><input type="text" name="pincode" maxlength="6" value=""></td></tr>
+        <tr class="noL"><th>Country</th><td>
+          <label class="rr"><input type="radio" name="chkCountry" class="radio" value="001" checked> India</label>
+          <label class="rr"><input type="radio" name="chkCountry" class="radio" value="999"> Other</label></td></tr>
+        <tr class="noL"><th>State</th><td>
+          <select name="stateId" class="select"><option value="">--Select--</option><option>Delhi</option><option>Karnataka</option><option>Maharashtra</option><option>Tamilnadu</option><option>Uttar Pradesh</option><option>West Bengal</option></select></td></tr>
+        <tr class="noL"><th>Status</th><td>
+          <label class="rr"><input type="radio" name="status" class="radio" value="R"> Rural</label>
+          <label class="rr"><input type="radio" name="status" class="radio" value="U"> Urban</label></td></tr>
+        <tr class="noL"><th>Educational Status</th><td>
+          <label class="rr"><input type="radio" name="edu" class="radio" value="L" onclick="edu(1)"> Literate</label>
+          <label class="rr"><input type="radio" name="edu" class="radio" value="I" onclick="edu(0)"> Illiterate</label></td></tr>
+        <tr class="noL er" style="display:none"><th>&nbsp;</th><td><label class="rr"><input type="radio" name="gd" class="radio"> Below 12<sup>th</sup> Standard</label></td></tr>
+        <tr class="noL er" style="display:none"><th>&nbsp;</th><td><label class="rr"><input type="radio" name="gd" class="radio"> 12<sup>th</sup> Standard Pass</label></td></tr>
+        <tr class="noL er" style="display:none"><th>&nbsp;</th><td><label class="rr"><input type="radio" name="gd" class="radio"> Graduate</label></td></tr>
+        <tr class="noL er" style="display:none"><th>&nbsp;</th><td><label class="rr"><input type="radio" name="gd" class="radio"> Above Graduate</label></td></tr>
+        <tr class="noL"><th>Phone Number</th><td>
+          <input type="text" class="smallinput" value="+91" readonly>
+          <input type="text" name="phone" class="numeric" maxlength="18" value=""></td></tr>
+
+        <!-- optional block: collapsed when layer on -->
+        <tr class="L"><td colspan="2" style="padding:4px">
+          <details class="opt">
+            <summary>Pin code, Country, State, Rural/Urban, Educational Status, Phone &mdash; 6 optional fields, none of which affect your request</summary>
+            <div class="inner">
+              <table class="tbl" style="border:0">
+                <tr><th>Pin code</th><td><input type="text" maxlength="6" value="400078" oninput="pin(this.value)"></td></tr>
+                <tr><th>Country</th><td>
+                  <label class="rr"><input type="radio" name="c2" class="radio" checked> India</label>
+                  <label class="rr"><input type="radio" name="c2" class="radio"> Other</label></td></tr>
+                <tr><th>State</th><td>
+                  <select class="select" id="st2"><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option></select>
+                  <span style="font-size:10.5px;color:#1f5c39;margin-left:6px">&#10003; filled from your pin code</span></td></tr>
+                <tr><th>Status</th><td>
+                  <label class="rr"><input type="radio" name="s2" class="radio"> Rural</label>
+                  <label class="rr"><input type="radio" name="s2" class="radio" checked> Urban</label>
+                  <span style="font-size:10.5px;color:#1f5c39;margin-left:6px">&#10003; from pin code</span></td></tr>
+                <tr><th>Educational Status</th><td>
+                  <label class="rr"><input type="radio" name="e2" class="radio"> Literate</label>
+                  <label class="rr"><input type="radio" name="e2" class="radio"> Illiterate</label></td></tr>
+                <tr><th>Phone Number</th><td>
+                  <input type="text" class="smallinput" value="+91" readonly><input type="text" class="numeric"></td></tr>
+              </table>
+              <div style="font-size:10.5px;color:#666;padding:6px 0 0;line-height:1.6">
+                These are collected for departmental statistics. They are still submitted under exactly the same field names &mdash; they are simply no longer standing between you and the request.
+              </div>
+            </div>
+          </details>
+        </td></tr>
+      </table>
+
+      <!-- ---------- REQUEST DETAILS ---------- -->
+      <table class="heading"><tr><th colspan="2">Request Details :-</th></tr></table>
+
+      <table class="tbl">
+        <tr><th>Citizenship<cite>(Only Indian citizens can file RTI Request application)</cite></th>
+          <td><select name="Citizenship" class="selectLong"><option value="I">Indian</option><option value="N">Other</option></select></td></tr>
+
+        <tr><th><samp class="rq">*</samp> Is the Applicant Below Poverty Line ?</th>
+          <td><select name="BPL" id="BPL" class="select" onchange="bpl(this.value)">
+            <option value="">--Select--</option><option value="Y">Yes</option><option value="N">No</option></select>
+            <div id="bplMsg"></div></td></tr>
+
+        <tr><td colspan="2" style="border-right:none">(Enter Text for RTI Request application upto 3000 characters)</td></tr>
+
+        <tr class="notebar"><th colspan="2">Note:- Only alphabets A-Z a-z number 0-9 and special characters , . - _ ( ) / @ : &amp; ? \ % are allowed in Text for RTI Request application.</th></tr>
+
+        <tr><th><samp class="rq">*</samp> Text for RTI Request application</th>
+          <td>
+            <textarea name="Description" id="Description" maxlength="3000" rows="6" oninput="cc()">Why was my PF claim rejected when all my documents were correct, and who is responsible for this negligence? Please explain the reason.</textarea>
+            <div style="font-size:10.5px;color:#666;margin-top:3px">Characters remaining: <b id="left">3000</b></div>
+            <span class="Li"><span class="helperlink" onclick="checkWording()">Check my wording before I submit &rarr;</span></span>
+            <div class="L" id="wordOut"></div>
+          </td></tr>
+
+        <tr class="notebar"><th colspan="2">Note: Do not upload Aadhar Card or PAN Card or any other personal Identification (Except BPL Card).<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;PDF file name should be less than 12 alpha-numeric characters only and shouldn't contain any blank spaces.</th></tr>
+
+        <tr><th>Supporting document <span>(only pdf upto 1 MB)</span></th>
+          <td><input type="file" name="DocumentFile" id="DocumentFile" accept="application/pdf" onchange="fname(this)">
+            <div class="L" id="fileOut"></div></td></tr>
+
+        <tr><th><samp class="rq">*</samp> Enter security code</th>
+          <td>
+            <span class="captcha"><span id="capt">7QK4Z9</span></span>
+            <input type="text" name="6_letters_code" class="captchaSInput" maxlength="6" autocomplete="off">
+            <span class="spk" title="Audio captcha">&#9834;</span>
+            <div style="font-size:10.5px;color:#c00;font-weight:bold;margin-top:4px">(All Characters are Case insensitive)
+              &nbsp;<a onclick="rc()" style="color:#1a4f8b;font-weight:normal">Refresh</a></div>
+          </td></tr>
+
+        <tr><th>&nbsp;</th>
+          <td>
+            <input type="button" class="btnPaySubmit" value="Submit" onclick="submitReq()">
+            <input type="reset" class="btnSubmit" value="Reset">
+            <div class="L" id="payOut"></div>
+          </td></tr>
+      </table>
+    </form>
+    </div>
+  </div>
+
+  <!-- ================= STATUS PANE ================= -->
+  <div class="pane" id="pStatus">
+    <div id="slider-From"><h4>Online RTI Status Form</h4>
+      <p>Note:Fields marked with <samp class="rq">*</samp> are Mandatory.</p></div>
+    <div id="page">
+      <table class="tbl">
+        <tr><th><samp class="rq">*</samp> Registration Number</th>
+          <td><input type="text" value="LBEMP/R/E/26/00417" style="font-family:'Courier New',monospace;width:220px"></td></tr>
+        <tr><th><samp class="rq">*</samp> Email-ID</th>
+          <td><input type="text" value="sunita.kamble@example.in" style="width:260px"></td></tr>
+        <tr><th>&nbsp;</th><td><input type="button" class="btnPaySubmit" value="Show" onclick="showStatus()"></td></tr>
+      </table>
+      <div id="statusOut" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div id="page-bottom">
+    <a href="#">Home</a> | <a href="#">National Portal of India</a> | <a href="#">Complaint &amp; Second Appeal to CIC</a> | <a href="#">FAQ</a> | <a href="#">Policy</a><br>
+    Copyright &copy; 2026. All rights reserved | Layout replicated for research. Original site designed, developed and hosted by National Informatics Centre, New Delhi.
+  </div>
+</div>
+
+<!-- ================= CHANGE LOG ================= -->
+<div class="changelog">
+  <h2>What the layer touches</h2>
+  <p class="sub">Mapped to the real field names in /request/request.php</p>
+
+  <table>
+    <thead><tr><th style="width:24%">Layer</th><th style="width:38%">What it does</th><th>What it touches</th></tr></thead>
+    <tbody>
+      <tr><td><b>Authority router</b></td>
+        <td>The search box asks for a name you may not know. This asks for the problem instead, then sets <i>both</i> dropdowns in the cascade.</td>
+        <td>Writes <span class="fid">MinistryId</span> and <span class="fid">DepartmentId</span>. Needs one read-only endpoint over the authority directory that already backs the autosuggest. <b>No schema change.</b></td></tr>
+      <tr><td><b>Cascade guard</b></td>
+        <td>Blocks Submit while <span class="fid">DepartmentId</span> is empty or unconfirmed &mdash; the state-body case that returns the fee.</td>
+        <td>Client-side check on the existing submit handler.</td></tr>
+      <tr><td><b>Wording check</b></td>
+        <td>Flags phrasing that invites a lawful refusal, offers a records-based rewrite.</td>
+        <td>Writes <span class="fid">Description</span>. Respects the same 3000 cap and the same permitted character set the note already declares.</td></tr>
+      <tr><td><b>Filename pre-check</b></td>
+        <td>The rule &mdash; under 12 alphanumeric characters, no spaces &mdash; is stated in red and enforced only on upload. This checks and offers a compliant name.</td>
+        <td>Reads <span class="fid">DocumentFile</span> client-side. Renames before upload.</td></tr>
+      <tr><td><b>Confirm Email-ID</b></td>
+        <td><span class="fid">Email</span> is already readonly and OTP-verified. Retyping it into <span class="fid">ConfirmEmail</span> adds no accuracy, only failed submissions.</td>
+        <td>Mirrors the verified value. Field still posts.</td></tr>
+      <tr><td><b>Progressive disclosure</b></td>
+        <td>Six optional fields collapse behind one row; pin code fills State and Rural/Urban.</td>
+        <td>Markup only. <b>POST body byte-identical.</b></td></tr>
+      <tr><td><b>The clock</b></td>
+        <td>Lives inside the existing <i>View Status</i> screen. Shows the &sect;7(1) deadline, the &sect;7(6) free-of-charge entitlement, the &sect;19(1) appeal window and the &sect;20(1) penalty &mdash; with dates.</td>
+        <td>Reads the filing date and status, both already stored in RTI-MIS. Every date is arithmetic on a column that exists.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="kicker">
+    <b>The credit where it is due.</b> The captcha is case-insensitive and has an audio alternative. Email and mobile are OTP-verified before this screen. The autosuggest exists. This form is not lazy work &mdash; it is a form built to capture an application correctly, which it does. What it was never built to do is help someone who does not know the name of the office that holds their file, or tell them what happens on day 31. The layer adds only those two things.
+    <br><br>
+    <b>The adoption argument.</b> No department approves a redesign. This is a script tag: no field renamed, no record migrated, no CPIO retrained. Ship it behind a flag, to one public authority, and measure four numbers &mdash; &sect;6(3) transfers, returned applications, requests refused on phrasing, first appeals filed inside the window. If they do not move, switch it off.
+  </div>
+</div>
+
+<script>
+var FILED=new Date(2026,7,22);
+function fmt(d){return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function plus(n){var d=new Date(FILED);d.setDate(d.getDate()+n);return d}
+function tog(id){var e=document.getElementById(id);e.style.display=e.style.display==='none'?'block':'none'}
+function fs(d){document.getElementById('wrapper').style.fontSize=d===0?'':(d>0?'110%':'92%')}
+function mirror(){var v=document.getElementById('Email').value;var c=document.getElementById('ConfirmEmail2');if(c)c.value=v}
+function cc(){document.getElementById('left').textContent=3000-document.getElementById('Description').value.length}
+function rc(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];document.getElementById('capt').textContent=s}
+function edu(on){document.querySelectorAll('.er').forEach(function(r){r.style.display=on?'table-row':'none'})}
+function pin(v){if(v.length===6){document.getElementById('st2').value='Maharashtra'}}
+
+function setLayer(on){
+  document.body.classList.toggle('layer',on);
+  document.getElementById('bOn').classList.toggle('on',on);
+  document.getElementById('bOff').classList.toggle('on',!on);
+  document.getElementById('payOut').innerHTML='';
+}
+function tab(w){
+  var s=w==='submit';
+  document.getElementById('pSubmit').classList.toggle('on',s);
+  document.getElementById('pStatus').classList.toggle('on',!s);
+  document.getElementById('tSubmit').classList.toggle('on',s);
+  document.getElementById('tStatus').classList.toggle('on',!s);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* the real cascade: Ministry -> Public Authority, populated by AJAX */
+var PA={
+ '64':['Employees Provident Fund Organisation','Employees State Insurance Corporation','Directorate General of Labour Welfare','Chief Labour Commissioner (Central)','V.V. Giri National Labour Institute'],
+ '81':['Railway Board','Central Railway','Western Railway','Northern Railway','IRCTC'],
+ '53':['Bureau of Police Research and Development','Indian Cyber Crime Coordination Centre','Registrar General of India','Central Reserve Police Force'],
+ '1738':['Reserve Bank of India','State Bank of India','Life Insurance Corporation of India','Pension Fund Regulatory and Development Authority']
+};
+function cascade(){
+  var m=document.getElementById('MinistryId').value;
+  var d=document.getElementById('DepartmentId');
+  d.innerHTML='<option value="">--Select--</option>';
+  (PA[m]||['(no public authority list loaded for this selection)']).forEach(function(x){
+    var o=document.createElement('option');o.textContent=x;d.appendChild(o);
+  });
+}
+
+var routed=false;
+function runRouter(){
+  document.getElementById('routerOut').innerHTML=
+   '<div class="assist ok"><div class="ah">&#10003; Both dropdowns have been set for you</div>'+
+   '<ul class="steps">'+
+   '<li>This asks for <b>records</b>, not a service complaint &mdash; RTI is the right instrument</li>'+
+   '<li>The record is held by <b>EPFO</b>, which sits under <b>Ministry of Labour &amp; Employment</b></li>'+
+   '<li>EPFO is a <b>central</b> public authority &mdash; this portal is correct</li>'+
+   '<li>Claim ID prefix <b>MHBAN</b> &rarr; Regional Office, Bandra (Mumbai I)</li>'+
+   '</ul>'+
+   '<div style="margin-top:6px;font-size:11px;color:#555">Note the two-step cascade: the Ministry is not where your file is. The Public Authority below it is. Getting the first right and the second wrong still costs you the fee.</div></div>';
+  document.getElementById('MinistryId').value='64';
+  cascade();
+  document.getElementById('DepartmentId').value='Employees Provident Fund Organisation';
+  document.getElementById('paNote').innerHTML=
+   '<div class="assist warn" style="margin-top:5px"><div class="ah">Where this could be wrong</div>'+
+   'The office was inferred from your claim ID. If the file has moved, the CPIO can transfer it under section 6(3) and a new registration number is issued. View Status will follow the new number instead of leaving you to notice.</div>';
+  routed=true;
+}
+
+function bpl(v){
+  var m=document.getElementById('bplMsg');
+  if(v==='N'){m.innerHTML='<div style="font-size:10.5px;color:#666;margin-top:4px">You are required to pay the RTI fee of &#8377; 10</div>'}
+  else if(v==='Y'){m.innerHTML='<div style="font-size:10.5px;color:#666;margin-top:4px">BPL Card No., Year of Issue and Issuing Authority will be requested. Upload the proof of BPL status as the supporting document. No fee is payable as per RTI Rules, 2012.</div>'}
+  else{m.innerHTML=''}
+}
+
+function checkWording(){
+  document.getElementById('wordOut').innerHTML=
+   '<div class="assist warn"><div class="ah">2 issues found &mdash; this wording can be lawfully refused</div>'+
+   '<div><span class="bad">&ldquo;Why was my PF claim rejected...&rdquo;</span>'+
+   '<span class="good">The Act covers information already held on record (section 2(f)). &ldquo;Why&rdquo; asks for an explanation, which a CPIO may decline. Ask for the record that contains the reason instead.</span></div>'+
+   '<div style="margin-top:7px"><span class="bad">&ldquo;...who is responsible for this negligence?&rdquo;</span>'+
+   '<span class="good">This seeks an admission, not information. It is the most common reason a request comes back refused.</span></div>'+
+   '<div style="margin-top:9px"><input type="button" class="btnSubmit sm" value="Replace with 4 questions that cannot be refused" onclick="applyFix()">'+
+   ' <span style="font-size:10.5px;color:#666">You can edit them afterwards, or keep your own wording.</span></div></div>';
+}
+
+function applyFix(){
+  document.getElementById('Description').value=
+"In respect of my EPF withdrawal claim ID MHBAN2506004417, rejected on 14-07-2026, I request the following information:\n\n"+
+"1. A certified copy of the order, noting or system entry recording the rejection of the said claim, including the reason recorded therein.\n\n"+
+"2. The name, designation and office of every official who processed, examined or decided the said claim.\n\n"+
+"3. The date-wise movement of the claim file from the date of receipt to the date of rejection, indicating the date it was received at each desk.\n\n"+
+"4. A copy of the circular, standing order or instruction relied upon while rejecting the said claim, with its number and date.";
+  cc();
+  document.getElementById('wordOut').innerHTML=
+   '<div class="assist ok"><div class="ah">&#10003; Rewritten &mdash; each question now asks for a record the office must hold</div>'+
+   'Same answer you wanted, asked in a form that cannot be turned down on phrasing. Uses only the permitted character set. Edit freely before you submit.</div>';
+}
+
+function fname(inp){
+  if(!inp.files||!inp.files[0])return;
+  var n=inp.files[0].name.replace(/\.pdf$/i,'');
+  var okLen=n.length<12, okChars=/^[A-Za-z0-9]+$/.test(n);
+  document.getElementById('fileOut').innerHTML = (okLen&&okChars)
+   ? '<div class="assist ok" style="margin-top:5px"><div class="ah">&#10003; Filename accepted</div>Under 12 characters, alphanumeric only, no spaces.</div>'
+   : '<div class="assist warn" style="margin-top:5px"><div class="ah">This filename will be rejected on upload</div>'+
+     'The rule is stated in red above but only enforced after you submit: <b>under 12 alpha-numeric characters, no spaces</b>. Your file is <b>'+n.length+'</b> characters'+(okChars?'':' and contains characters that are not allowed')+'.'+
+     '<div style="margin-top:6px">Suggested: <b>bplcard.pdf</b> &mdash; <a onclick="document.getElementById(\'fileOut\').innerHTML=\'<div class=&quot;assist ok&quot; style=&quot;margin-top:5px&quot;><div class=&quot;ah&quot;>&#10003; Renamed to bplcard.pdf</div>Will upload cleanly.</div>\'">rename it for me</a></div></div>';
+}
+
+function submitReq(){
+  if(!document.body.classList.contains('layer')){
+    alert('Live portal behaviour: this posts the form and opens the payment gateway.\n\nNo check is made on whether the selected Public Authority actually holds your file, and nothing is saved if the session drops.');
+    return;
+  }
+  var out=document.getElementById('payOut');
+  if(!routed||!document.getElementById('DepartmentId').value){
+    out.innerHTML='<div class="assist stop"><div class="ah">Hold on &mdash; one check before the fee is taken</div>'+
+      'The Public Authority is not confirmed. Filing against a state body on this portal means the application is <b>returned without refund</b>, and picking the Ministry but the wrong Public Authority under it costs you a section 6(3) transfer and the clock restarts.'+
+      '<div style="margin-top:6px">Use <i>Don\'t know the name? Describe your problem</i> at the top, or confirm your selection.</div></div>';
+    out.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  out.innerHTML='<div class="assist ok"><div class="ah">&#10003; Pre-flight passed</div>'+
+    'Central authority confirmed &middot; public authority set &middot; wording checked &middot; draft saved.<br>'+
+    'Proceeding to the payment gateway for the &#8377;10 fee. <b>Prototype only &mdash; nothing is charged or submitted.</b>'+
+    '<div style="margin-top:8px"><input type="button" class="btnSubmit sm" value="Continue &rarr; see what happens after filing" onclick="tab(\'status\');showStatus()"></div></div>';
+  out.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function showStatus(){
+  var o=document.getElementById('statusOut');
+  if(!document.body.classList.contains('layer')){
+    o.innerHTML='<table class="tbl">'+
+      '<tr><th>Registration Number</th><td style="font-family:\'Courier New\',monospace">LBEMP/R/E/26/00417</td></tr>'+
+      '<tr><th>Date of Filing</th><td>22-08-2026</td></tr>'+
+      '<tr><th>Status</th><td>REQUEST FORWARDED TO CPIO</td></tr></table>'+
+      '<div style="font-size:10.5px;color:#888;margin-top:8px">This is everything the portal tells you today. No deadline, no next step, no dates.</div>';
+    return;
+  }
+  o.innerHTML='<table class="heading"><tr><th>Status &amp; statutory clock</th></tr></table>'+
+   '<div class="clockbody">'+
+   '<div class="regline">LBEMP / R / E / 26 / 00417</div>'+
+   '<div class="reglegend"><b>LBEMP</b> public authority code &nbsp;&middot;&nbsp; <b>R</b> request (an appeal reads A) &nbsp;&middot;&nbsp; <b>E</b> received online (P physical, T transferred in) &nbsp;&middot;&nbsp; <b>26</b> year &nbsp;&middot;&nbsp; <b>00417</b> serial<br>'+
+   'If a suffix appears &mdash; /1, /2 &mdash; your application was split between CPIOs. Any appeal must be filed against <b>that</b> number, not this one.</div>'+
+   '<ul class="tl" id="tl">'+
+   '<li><span class="dot"></span><span class="lb">Day 0</span><div class="tx">Application filed and forwarded to CPIO</div><div class="dt" id="x0"></div></li>'+
+   '<li><span class="dot"></span><span class="lb">Day 30 &middot; Section 7(1)</span><div class="tx">CPIO must reply by this date</div><div class="dt" id="x30"></div></li>'+
+   '<li><span class="dot"></span><span class="lb">Day 31 &middot; Section 7(6)</span><div class="tx">If the reply is late, the information must be supplied free of charge</div><div class="dt">no further fee payable</div></li>'+
+   '<li><span class="dot"></span><span class="lb">Day 31&ndash;60 &middot; Section 19(1)</span><div class="tx">First appeal window &mdash; no fee</div><div class="dt" id="x60"></div></li>'+
+   '<li><span class="dot"></span><span class="lb">Section 20(1)</span><div class="tx">&#8377;250 per day of delay, payable by the CPIO personally</div><div class="dt">up to &#8377;25,000, imposed by the CIC</div></li>'+
+   '<li><span class="dot"></span><span class="lb">Section 19(3)</span><div class="tx">Second appeal to the Central Information Commission</div><div class="dt">within 90 days of the decision, or of the date it was due</div></li>'+
+   '</ul><div id="act"></div>'+
+   '<div class="travel"><div class="th">Demo control &mdash; advance the clock</div>'+
+   '<input type="range" min="0" max="112" value="0" oninput="setDay(+this.value)">'+
+   '<div class="mk"><span>Day 0</span><span>30</span><span>60</span><span>112</span></div></div></div>';
+  document.getElementById('x0').textContent=fmt(FILED);
+  document.getElementById('x30').textContent='by '+fmt(plus(30));
+  document.getElementById('x60').textContent='closes '+fmt(plus(60));
+  setDay(0);
+}
+
+function setDay(n){
+  var li=document.querySelectorAll('#tl li'); if(!li.length)return;
+  li.forEach(function(x){x.className='off'});
+  li[0].className='done';
+  if(n<30){li[1].className='live'}
+  else{
+    li[1].className='done';li[2].className='armed';li[3].className='armed';li[4].className='armed';
+    if(n>60){li[3].className='done';li[5].className='armed'}
+  }
+  var a=document.getElementById('act');
+  if(n<25){
+    a.innerHTML='<div class="assist"><div class="ah">Day '+n+' &mdash; nothing for you to do</div>The CPIO has until <b>'+fmt(plus(30))+'</b>. We are counting, so you do not have to.</div>';
+  }else if(n<30){
+    a.innerHTML='<div class="assist warn"><div class="ah">Day '+n+' &mdash; five days left</div>Reminder sent to your mobile. If nothing arrives by <b>'+fmt(plus(30))+'</b>, your first appeal opens the next morning and will already be drafted.</div>';
+  }else if(n<=60){
+    a.innerHTML='<div class="assist stop"><div class="ah">Day '+n+' &mdash; deadline missed. In law this is a refusal (section 7(2)).</div>'+
+     'Two rights became active on day 31, and neither is something you would have been told:<br>'+
+     '<b>1.</b> Under section 7(6) the information must now be supplied <b>free of charge</b>. Any additional fee demanded after this date can be refused.<br>'+
+     '<b>2.</b> Under section 20(1) the CIC can impose <b>&#8377;250 for every day of delay</b> on the CPIO personally.<br>'+
+     'First appeal to the Appellate Authority, EPFO Bandra. No fee. Window closes <b>'+fmt(plus(60))+'</b>.'+
+     '<div style="margin-top:9px"><input type="button" class="btnSubmit sm" value="Open the pre-filled first appeal" onclick="alert(\'Prototype: opens Submit First Appeal with registration number, email and filing date pre-filled, and the appeal text drafted citing sections 7(2), 7(6) and 20(1). Mock only.\')"></div></div>';
+  }else{
+    a.innerHTML='<div class="assist warn"><div class="ah">Day '+n+' &mdash; first appeal window closed</div>'+
+     'If the Appellate Authority did not decide within 45 days, the next step is a second appeal to the CIC, within 90 days of the date the decision was due.<br>'+
+     'The CIC portal asks for the first appeal registration number, the email used and the filing date. All three are already on record, so the handoff is pre-filled.'+
+     '<div style="margin-top:9px"><input type="button" class="btnSubmit sm" value="Prepare the second appeal" onclick="alert(\'Prototype: hands off to the CIC second appeal portal with first appeal details pre-filled. Mock only.\')"></div></div>';
+  }
+}
+
+cc();
+var sv=0;
+setInterval(function(){sv+=7;var e=document.getElementById('saved');if(e)e.textContent=sv<60?'just now':Math.floor(sv/60)+' min ago'},7000);
+</script>
+</body>
+</html>
